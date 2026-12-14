@@ -1,0 +1,545 @@
+{
+  "games": {
+    "10 Days in Europe": "Recall a choice between keeping a connection and opening a new route.",
+    "Asara": "Recall a choice about building a tower or using an available action.",
+    "Scotland Yard": "Name your role and recall what you could infer about a location.",
+    "Salem": "Identify your edition and recall a moment when you revised a judgment about another player.",
+    "EVE": "Name the version, activity and goal you actually played.",
+    "Mahjong": "Name the variant and recall a tile you kept, discarded or matched.",
+    "Labyrinth": "Recall how a change in the maze affected a possible path.",
+    "Confusion": "Name your edition and describe one cue you had to interpret.",
+    "Bluff": "Recall a claim you had to accept, raise or challenge."
+  },
+  "questions": [
+    {
+      "id": "M01",
+      "source": "C_1 p. 17,53–54",
+      "topic": "Caillois",
+      "prompt": "Which source of enjoyment best explains the turn you remember most?",
+      "choices": [
+        "Outperforming someone through skill (agôn)",
+        "Trusting an unpredictable result (alea)",
+        "Acting as someone else (mimicry)",
+        "Seeking physical disorientation (ilinx)",
+        "Two of these mattered equally"
+      ]
+    },
+    {
+      "id": "M02",
+      "source": "C_1 p. 17,53–54",
+      "topic": "Competition",
+      "prompt": "Where did skill make the biggest difference in your session?",
+      "choices": [
+        "Planning several moves ahead",
+        "Reading another player",
+        "Recognizing a pattern",
+        "Reacting accurately under time pressure",
+        "I saw little evidence that skill affected the result"
+      ]
+    },
+    {
+      "id": "M03",
+      "source": "C_1 p. 17,24",
+      "topic": "Uncertainty",
+      "prompt": "What made your next move hardest to predict?",
+      "choices": [
+        "A random draw or roll",
+        "A fact another player knew",
+        "A choice another player had yet to make",
+        "Too many possible sequences to calculate",
+        "I could predict it with confidence"
+      ]
+    },
+    {
+      "id": "M04",
+      "source": "C_1 p. 17,53",
+      "topic": "Mimicry",
+      "prompt": "How strongly did role-playing shape your decisions?",
+      "choices": [
+        "I followed a character’s motives",
+        "I acted out a role to influence others",
+        "The setting suggested a strategy",
+        "I enjoyed the fiction but it did not guide my moves",
+        "I treated the game as an abstract system"
+      ]
+    },
+    {
+      "id": "M05",
+      "source": "C_1 p. 23,36–37",
+      "topic": "Magic circle",
+      "prompt": "What most clearly marked the start of play for your group?",
+      "choices": [
+        "Setting up a dedicated space",
+        "Agreeing on rules",
+        "Taking on roles",
+        "Making the first consequential move",
+        "There was no clear transition"
+      ]
+    },
+    {
+      "id": "M06",
+      "source": "C_1 p. 23,37",
+      "topic": "Special meanings",
+      "prompt": "What changed meaning most clearly once play began?",
+      "choices": [
+        "An object became a resource",
+        "A location became a target",
+        "A statement became a strategic signal",
+        "A gesture became a legal action",
+        "Time became a scarce resource"
+      ]
+    },
+    {
+      "id": "M07",
+      "source": "C_1 p. 24",
+      "topic": "Freedom",
+      "prompt": "What best describes your participation in the class session?",
+      "choices": [
+        "I freely chose both game and strategy",
+        "I was assigned a game but chose my strategy",
+        "My group largely directed my moves",
+        "I began reluctantly and later wanted to continue",
+        "I participated mainly to complete the task"
+      ]
+    },
+    {
+      "id": "M08",
+      "source": "C_1 p. 21–22,52",
+      "topic": "Play and games",
+      "prompt": "Which form of play best describes a memorable moment at your table?",
+      "choices": [
+        "Pursuing a formal win condition",
+        "Experimenting within the rules",
+        "Improvising a story around the game",
+        "Joking independently of the game objective",
+        "Exploring components before formal play"
+      ]
+    },
+    {
+      "id": "M09",
+      "source": "C_1 p. 27",
+      "topic": "Academic perspectives",
+      "prompt": "Which lens would best explain the most surprising event in your game?",
+      "choices": [
+        "Ludology, examining rules",
+        "Narratology, examining story",
+        "Cultural theory, examining social meanings",
+        "Psychology, examining attention or emotion",
+        "Economics, examining incentives"
+      ]
+    },
+    {
+      "id": "M10",
+      "source": "C_1 p. 38–39",
+      "topic": "Meaningful play",
+      "prompt": "How clearly could you connect one important action to its consequences?",
+      "choices": [
+        "I saw the effect and understood its later importance",
+        "I saw the effect but could not tell why it mattered",
+        "I understood its importance only in hindsight",
+        "I suspected an effect but could not verify it",
+        "I could identify no change"
+      ]
+    },
+    {
+      "id": "M11",
+      "source": "C_1 p. 39",
+      "topic": "Discernibility",
+      "prompt": "What gave you the clearest evidence that a move had worked?",
+      "choices": [
+        "A visible change in position",
+        "A change in resources or score",
+        "A newly available action",
+        "Another player’s reaction",
+        "There was no clear feedback"
+      ]
+    },
+    {
+      "id": "M12",
+      "source": "C_1 p. 39",
+      "topic": "Integration",
+      "prompt": "How did an early choice matter later in the game?",
+      "choices": [
+        "It opened a new strategy",
+        "It closed off a valuable option",
+        "It changed whom I trusted",
+        "It contributed directly to the final result",
+        "Its effect disappeared before the next decision"
+      ]
+    },
+    {
+      "id": "M13",
+      "source": "C_1 p. 43",
+      "topic": "Representation",
+      "prompt": "What did the game model most clearly for you?",
+      "choices": [
+        "Movement through space",
+        "Managing scarce resources",
+        "Trust and deception",
+        "Building or organizing a system",
+        "Abstract relationships without a recognizable real-world setting"
+      ]
+    },
+    {
+      "id": "M14",
+      "source": "C_1 p. 44",
+      "topic": "Conflict",
+      "prompt": "What was the strongest obstacle to your goal?",
+      "choices": [
+        "Direct interference from a rival",
+        "Competition for a shared opportunity",
+        "A constraint imposed by the rules",
+        "Limited knowledge of the situation",
+        "The difficulty of coordinating with others"
+      ]
+    },
+    {
+      "id": "M15",
+      "source": "C_1 p. 56",
+      "topic": "Transformative play",
+      "prompt": "How far did your group change the structure of play?",
+      "choices": [
+        "We changed a formal rule",
+        "We invented a different objective",
+        "We repurposed a component",
+        "We developed an informal convention",
+        "We kept the original structure intact"
+      ]
+    },
+    {
+      "id": "M16",
+      "source": "C_1 p. 62–63",
+      "topic": "Core mechanic",
+      "prompt": "Which repeated action most shaped your experience?",
+      "choices": [
+        "Selecting and arranging items",
+        "Moving or changing a path",
+        "Making or challenging a claim",
+        "Allocating resources",
+        "Interpreting a cue and responding"
+      ]
+    },
+    {
+      "id": "M17",
+      "source": "C_1 p. 63,67",
+      "topic": "Game loop",
+      "prompt": "What most often prompted you to revise your plan before acting again?",
+      "choices": [
+        "An opponent’s move",
+        "A new item or piece of information",
+        "The outcome of my own action",
+        "A change in the remaining time or turns",
+        "I usually continued with the same plan"
+      ]
+    },
+    {
+      "id": "M18",
+      "source": "C_1 p. 45",
+      "topic": "Narrow interactivity",
+      "prompt": "Which action would be hardest to preserve in a menu-based digital version?",
+      "choices": [
+        "Negotiating an exception",
+        "Reading body language",
+        "Handling several pieces experimentally",
+        "Explaining intentions to teammates",
+        "The important actions already fit a menu"
+      ]
+    },
+    {
+      "id": "M19",
+      "source": "C_1 p. 46",
+      "topic": "Information manipulation",
+      "prompt": "Which information policy would best preserve your experience online?",
+      "choices": [
+        "Show the whole state to everyone",
+        "Give each player a private view",
+        "Reveal information at specific moments",
+        "Display a history of public actions",
+        "Let players choose what to disclose"
+      ]
+    },
+    {
+      "id": "M20",
+      "source": "C_1 p. 47",
+      "topic": "Automation",
+      "prompt": "What would you most want software to handle?",
+      "choices": [
+        "Checking legal moves",
+        "Calculating scores",
+        "Preparing and resetting the game",
+        "Tracking turns and resources",
+        "I would keep bookkeeping manual"
+      ]
+    },
+    {
+      "id": "M21",
+      "source": "C_1 p. 40,48",
+      "topic": "Networked play",
+      "prompt": "Which communication design would best preserve an important interaction?",
+      "choices": [
+        "Live voice chat",
+        "Private messages",
+        "Shared visual signals",
+        "Delayed text exchanges",
+        "No communication beyond visible moves"
+      ]
+    },
+    {
+      "id": "M22",
+      "source": "C_1 p. 59–61,83–84",
+      "topic": "Sensory experience",
+      "prompt": "Which cue most helped you understand what was happening?",
+      "choices": [
+        "Color or contrast",
+        "Shape or symbol",
+        "Spatial arrangement",
+        "Touch or physical movement",
+        "Sound or spoken language"
+      ]
+    },
+    {
+      "id": "M23",
+      "source": "C_1 p. 70–71",
+      "topic": "Motivation",
+      "prompt": "What most sustained your effort after the first few turns?",
+      "choices": [
+        "Enjoying the action itself",
+        "Improving my skill",
+        "Winning recognition",
+        "Meeting a course requirement",
+        "Spending time with the group"
+      ]
+    },
+    {
+      "id": "M24",
+      "source": "C_1 p. 76",
+      "topic": "Flow",
+      "prompt": "When you were most focused, how did challenge compare with your skill?",
+      "choices": [
+        "It was easy enough to feel routine",
+        "It stretched my skill but felt manageable",
+        "It exceeded my skill and caused anxiety",
+        "It alternated sharply between easy and difficult",
+        "Interruptions prevented sustained focus"
+      ]
+    },
+    {
+      "id": "M25",
+      "source": "C_1 p. 77",
+      "topic": "Repetition and variation",
+      "prompt": "What kept repeated turns feeling different?",
+      "choices": [
+        "Changing positions",
+        "Changing resources",
+        "Changing social relationships",
+        "New information",
+        "The turns felt largely identical"
+      ]
+    },
+    {
+      "id": "M26",
+      "source": "C_1 p. 78",
+      "topic": "Entrainment",
+      "prompt": "What most strongly set the rhythm of your play?",
+      "choices": [
+        "A regular turn sequence",
+        "A timer or recurring signal",
+        "Other players’ speaking pace",
+        "A repeated physical action",
+        "I found no stable rhythm"
+      ]
+    },
+    {
+      "id": "M27",
+      "source": "C_1 p. 79",
+      "topic": "Goal structure",
+      "prompt": "How did a short-term goal relate to your longer plan?",
+      "choices": [
+        "It advanced the plan directly",
+        "It protected me from a setback",
+        "It sacrificed future options for immediate gain",
+        "It forced me to replace the plan",
+        "I had no longer plan"
+      ]
+    },
+    {
+      "id": "M28",
+      "source": "C_1 p. 80–82",
+      "topic": "Reinforcement",
+      "prompt": "Which pattern best describes a reward that encouraged you to repeat an action?",
+      "choices": [
+        "After every successful action",
+        "After a fixed number of actions",
+        "After an unpredictable number of actions",
+        "At regular time intervals",
+        "I could identify no recurring reward"
+      ]
+    },
+    {
+      "id": "M29",
+      "source": "C_1 p. 30–31,66",
+      "topic": "Prototype design",
+      "prompt": "Which single change would best test what makes this game engaging?",
+      "choices": [
+        "Reduce the available actions",
+        "Reveal previously hidden information",
+        "Replace chance with player choice",
+        "Change the victory condition",
+        "Remove the theme while keeping the rules"
+      ]
+    },
+    {
+      "id": "M30",
+      "source": "Project 2–3",
+      "topic": "Community analysis",
+      "prompt": "Which possible source of frustration would you investigate first in player reviews?",
+      "choices": [
+        "Difficulty learning the rules",
+        "Waiting between meaningful choices",
+        "Feeling that outcomes are unfair",
+        "Difficulty reading the game state",
+        "Too little variety across sessions"
+      ]
+    },
+    {
+      "id": "O01",
+      "source": "C_1 p. 17,53–54",
+      "topic": "Case analysis",
+      "prompt": "Choose two moments when different Caillois categories were prominent. What changed between them? If only one category fits, defend it against the closest alternative.",
+      "choices": []
+    },
+    {
+      "id": "O02",
+      "source": "C_1 p. 17,24",
+      "topic": "Case analysis",
+      "prompt": "Reconstruct one uncertain outcome. Separate what depended on chance from what you simply did not know. What could a more experienced player have predicted?",
+      "choices": []
+    },
+    {
+      "id": "O03",
+      "source": "C_1 p. 23,36–37",
+      "topic": "Case analysis",
+      "prompt": "Describe something acceptable during play that would have a different meaning outside it. How did the group signal that boundary?",
+      "choices": []
+    },
+    {
+      "id": "O04",
+      "source": "C_1 p. 23–24",
+      "topic": "Case analysis",
+      "prompt": "Huizinga describes absorption and Caillois emphasizes freedom. Did being assigned to play affect either one? Describe a turning point.",
+      "choices": []
+    },
+    {
+      "id": "O05",
+      "source": "C_1 p. 21–22,52",
+      "topic": "Case analysis",
+      "prompt": "Use two moments to explain both claims that games are a form of play and that play is one part of a game.",
+      "choices": []
+    },
+    {
+      "id": "O06",
+      "source": "C_1 p. 38–39",
+      "topic": "Case analysis",
+      "prompt": "Trace one choice from intention to immediate effect to a later consequence. Was the effect both discernible and integrated? Evaluate each separately.",
+      "choices": []
+    },
+    {
+      "id": "O07",
+      "source": "C_1 p. 39,61",
+      "topic": "Case analysis",
+      "prompt": "Recall a move whose consequences were difficult to read. Design a feedback cue that clarifies the result without giving away the best strategy.",
+      "choices": []
+    },
+    {
+      "id": "O08",
+      "source": "C_1 p. 43–44",
+      "topic": "Case analysis",
+      "prompt": "Identify a real-world relationship your game simplifies. What does it leave out, and how does that omission change the conflict? For an abstract game, explain the limits of the analogy.",
+      "choices": []
+    },
+    {
+      "id": "O09",
+      "source": "C_1 p. 27",
+      "topic": "Case analysis",
+      "prompt": "Analyze the same turn twice. What would a ludologist notice about the rules, and what would a narratologist notice about the story that unfolded?",
+      "choices": []
+    },
+    {
+      "id": "O10",
+      "source": "C_1 p. 27,37",
+      "topic": "Case analysis",
+      "prompt": "Who gained influence at your table, and how? Distinguish authority granted by a rule from influence gained through social behavior.",
+      "choices": []
+    },
+    {
+      "id": "O11",
+      "source": "C_1 p. 56",
+      "topic": "Case analysis",
+      "prompt": "Describe a house rule you used or propose one. Predict how it changes the structure of play and identify a player who might benefit.",
+      "choices": []
+    },
+    {
+      "id": "O12",
+      "source": "C_1 p. 62–63",
+      "topic": "Case analysis",
+      "prompt": "Write one complete loop from your session as player input → rule or calculation → feedback → next decision. Where could a player make a different choice?",
+      "choices": []
+    },
+    {
+      "id": "O13",
+      "source": "C_1 p. 45–48",
+      "topic": "Case analysis",
+      "prompt": "Translate one physical interaction into a screen control. What can software handle immediately, and what freedom might the player lose? For a digital game, reverse the translation.",
+      "choices": []
+    },
+    {
+      "id": "O14",
+      "source": "C_1 p. 46,48",
+      "topic": "Case analysis",
+      "prompt": "Describe what two players knew at the same moment. Design an online interface that preserves the difference or explain why equal access is important.",
+      "choices": []
+    },
+    {
+      "id": "O15",
+      "source": "C_1 p. 70–71,79",
+      "topic": "Case analysis",
+      "prompt": "Describe a decision you would still have made without points, grades or public recognition. What made it worthwhile? If none fits, explain which reward mattered most.",
+      "choices": []
+    },
+    {
+      "id": "O16",
+      "source": "C_1 p. 76–78",
+      "topic": "Case analysis",
+      "prompt": "Identify a moment of intense focus or disengagement. How did challenge, skill and rhythm contribute? Change one variable and predict the effect.",
+      "choices": []
+    },
+    {
+      "id": "O17",
+      "source": "C_1 p. 79–80",
+      "topic": "Case analysis",
+      "prompt": "Describe a reward you pursued and how frequently it occurred. How did that pattern influence a later risk you took or avoided?",
+      "choices": []
+    },
+    {
+      "id": "O18",
+      "source": "C_1 p. 30–31,83–84",
+      "topic": "Case analysis",
+      "prompt": "Pitch an original three-scene digital prototype based on one mechanic you experienced. Specify the control, feedback, win or loss condition and restart action.",
+      "choices": []
+    },
+    {
+      "id": "O19",
+      "source": "Project 1–2",
+      "topic": "Case analysis",
+      "prompt": "Choose a digital game to compare with your session. Which shared mechanic might appeal to the same audience? Specify a market metric, comparison period and result that would challenge your prediction.",
+      "choices": []
+    },
+    {
+      "id": "O20",
+      "source": "Project 3",
+      "topic": "Case analysis",
+      "prompt": "Turn one frustration from your session into a research question. What would you look for in positive and negative reviews? Give an example of evidence that would change your mind.",
+      "choices": []
+    }
+  ]
+}
