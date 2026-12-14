@@ -1,14 +1,28 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Play in Focus · Digital Games</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172f32;font:17px/1.5 system-ui}main{max-width:800px;margin:auto;padding:30px 5%}small,b{color:#126657;font-weight:700}h1{font: bold 44px Georgia;margin:8px 0}h2{font: bold 25px/1.25 Georgia}button,select,input,textarea{font:inherit;accent-color:#116555}button,select{background:white;color:#164841;border:1px solid #95aea7;border-radius:8px;padding:8px;cursor:pointer}button:hover,.on{background:#12594e;color:white}label.choice{display:block;padding:10px;background:white;border:1px solid #ddd;border-radius:8px;margin:6px 0;cursor:pointer}label:has(:checked){background:#dbefe6;border-color:#126657}textarea{width:100%;padding:12px;border-radius:8px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}section{border-top:1px solid #bccbc5;margin-top:18px;padding-top:15px}progress{width:100%;accent-color:#126657}#all{display:none}body.review #all{display:block}body.review #panel{display:none}article{break-inside:avoid;border-bottom:1px solid #ccc;padding:12px 0} @media print{#panel,nav{display:none}#all{display:block}body{font-size:12pt}}
+select{max-width:100%}
+#jump{width:100%}
+#card h2{scroll-margin-top:20px}
+textarea{display:block;border:1px solid #95aea7;margin:6px 0}
+#steps{align-items:center;justify-content:space-between}
+#next{padding-inline:24px}
+button:disabled{opacity:.5;cursor:default;background:white;color:#164841}
+#files{border-top:1px solid #bccbc5;padding-top:16px;align-items:center;gap:16px}
+summary{cursor:pointer;color:#475f5a;font-size:15px}
+#clear{color:#922f26;background:white;margin-top:8px}
 </style><main><small>DIGITAL GAMES　 /　 SOOCHOW UNIVERSITY</small><h1>Play in Focus</h1>
-Choose a game you played for each question. Use the rules your group followed. You can reuse a game or switch cases. Different answers can earn full credit.
+Choose a game you played. Use your group’s rules. You can switch games at any time.
 <nav><button onclick="document.body.classList.toggle('review')">All 50 / Quiz view</button><button onclick="print()">Print questions</button></nav>
 <div id="panel"><progress max=50 value=0></progress><div id=count></div>
-<nav><select aria-label="Question" id=jump></select><button id=prev>Previous</button><button id=next class=on>Next</button><button id=todo>Next unfinished</button></nav>
+<nav><select aria-label="Question" id=jump></select><button id=todo>Next unfinished</button></nav>
 <label>Game <select id=game></select></label><p id=hint></p>
 <section id=card></section>
-<nav><button id=save class=on>Download answers</button><button id=clear>Clear draft</button></nav><small id=statusText></small><p>Download your answers before leaving. This page sends nothing to your instructor. Clear your draft on shared devices.</p></div><div id=all></div></main>
+<nav id=steps><button id=prev>Previous</button><button id=next class=on>Next</button></nav>
+<small id=statusText></small>
+<nav id=files><button id=save>Download answers</button>
+<details id=manage><summary>Manage draft</summary><button id=clear>Clear all answers</button></details></nav>
+<small>Download your answers to share them. Nothing is submitted automatically.</small></div><div id=all></div></main>
 <script>
 const {games,questions:Q}={
   "games": {
@@ -563,18 +577,27 @@ const done=q=>a[q.id]?.game&&a[q.id]?.text?.trim()&&(!q.choices.length||q.choice
 function sync(){
 let n=Q.filter(done).length;document.querySelector('progress').value=n;el('count').textContent=n+' of 50 complete';
 Q.forEach((q,k)=>j.options[k].textContent=(done(q)?'✓ ':'')+q.id+' · '+q.topic);
-try{localStorage.setItem(key,JSON.stringify(a));el('statusText').textContent='Draft stored in this browser.'}catch{el('statusText').textContent='Browser storage unavailable. Download before closing.'}}
+try{localStorage.setItem(key,JSON.stringify(a));el('statusText').textContent='Saved in this browser.'}catch{el('statusText').textContent='Browser storage unavailable. Download before closing.'}}
 Q.forEach(q=>{j.add(new Option(q.id));el('all').insertAdjacentHTML('beforeend','<article><small>'+q.id+' · '+q.topic+' · '+q.source+'</small><p>'+q.prompt+'</p>'+options(q,false)+'</article>')})
 function options(q,live){return q.choices.map((x,k)=>'<label class="choice">'+(live?'<input type=radio name=answer value="'+k+'"> ':'')+'ABCDE'[k]+'. '+x+'</label>').join('')}
 function show(k){
 i=k;j.selectedIndex=i;let q=Q[i],r=a[q.id]??={game:last,text:''};g.value=r.game;el('hint').textContent=games[g.value]||'Choose a game to see a memory prompt.';
 el('prev').disabled=i===0;el('next').disabled=i===49;
-el('card').innerHTML='<small>'+q.id+' · '+q.topic+' · '+q.source+'</small><h2>'+q.prompt+'</h2>'+options(q,true)+'<p><label for=reply>'+(q.choices.length?'Choose the closest answer. Support it with one specific move or observation in 1–2 sentences.':'Use a specific moment and explain your reasoning in 3–5 sentences. Label hypothetical changes clearly.')+'</label></p><textarea id=reply rows='+(q.choices.length?3:6)+'></textarea>';
+el('card').innerHTML='<small>'+q.id+' · '+q.topic+' · '+q.source+'</small><h2 tabindex="-1">'+q.prompt+'</h2>'+(q.choices.length?'<b>Pick one answer</b>':'')+options(q,true)+'<p><label for=reply>'+(q.choices.length?'Why? Describe one move or observation in 1–2 sentences.':'Use a specific moment and explain your reasoning in 3–5 sentences. Label hypothetical changes clearly.')+'</label></p><textarea id=reply rows='+(q.choices.length?3:6)+'></textarea>';
 document.querySelectorAll('[name=answer]').forEach(x=>{x.checked=r.choice===q.choices[x.value];x.onchange=()=>{r.choice=q.choices[x.value];sync()}});
+if(q.choices.length) el('reply').placeholder='Example: I collected white pieces to increase my final score.';
 el('reply').value=r.text;el('reply').oninput=e=>{r.text=e.target.value;sync()};
 g.onchange=()=>{last=r.game=g.value;el('hint').textContent=games[g.value]||'';sync()};sync()}
-j.onchange=()=>show(j.selectedIndex);el('prev').onclick=()=>show(i-1);el('next').onclick=()=>show(i+1);
-el('todo').onclick=()=>{for(let t=1;t<=50;t++){let k=(i+t)%50;if(!done(Q[k]))return show(k)}alert('All complete. Download your answers.')};
+function navigate(k){
+  show(k);
+  const heading=el('card').querySelector('h2');
+  heading.focus({preventScroll:true});
+  g.scrollIntoView({block:'start'});
+}
+j.onchange=()=>navigate(j.selectedIndex);
+el('prev').onclick=()=>navigate(i-1);
+el('next').onclick=()=>navigate(i+1);
+el('todo').onclick=()=>{for(let t=1;t<=50;t++){let k=(i+t)%50;if(!done(Q[k]))return navigate(k)}alert('All complete. Download your answers.')};
 el('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(Q.map(q=>({id:q.id,prompt:q.prompt,...a[q.id]})),null,2)],{type:'application/json'}));link.download='Play-in-Focus-answers.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
-el('clear').onclick=()=>{if(confirm('Erase all answers on this device?')){a={};last='';show(0)}};show(0)
+el('clear').onclick=()=>{if(confirm('Erase all answers on this device?')){a={};last='';el('manage').open=false;navigate(0)}};show(0)
 </script></html>
