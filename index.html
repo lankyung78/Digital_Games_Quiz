@@ -8,7 +8,7 @@ textarea{display:block;border:1px solid #95aea7;margin:6px 0}
 #steps{align-items:center;justify-content:space-between}
 #next{padding-inline:24px}
 button:disabled{opacity:.5;cursor:default;background:white;color:#164841}
-#files{border-top:1px solid #bccbc5;padding-top:16px;align-items:center;gap:16px}
+#manage{margin-top:14px;border-top:1px solid #bccbc5;padding-top:16px}
 summary{cursor:pointer;color:#475f5a;font-size:15px}
 #clear{color:#922f26;background:white;margin-top:8px}
 </style><main><small>DIGITAL GAMES　 /　 SOOCHOW UNIVERSITY</small><h1>Play in Focus</h1>
@@ -20,9 +20,8 @@ Choose a game you played. Use your group’s rules. You can switch games at any 
 <section id=card></section>
 <nav id=steps><button id=prev>Previous</button><button id=next class=on>Next</button></nav>
 <small id=statusText></small>
-<nav id=files><button id=save>Download answers</button>
-<details id=manage><summary>Manage draft</summary><button id=clear>Clear all answers</button></details></nav>
-<small>Download your answers to share them. Nothing is submitted automatically.</small></div><div id=all></div></main>
+<details id=manage><summary>Manage draft</summary><button id=clear>Clear all answers</button></details>
+</div><div id=all></div></main>
 <script>
 const {games,questions:Q}={
   "games": {
@@ -577,7 +576,7 @@ const done=q=>a[q.id]?.game&&a[q.id]?.text?.trim()&&(!q.choices.length||q.choice
 function sync(){
 let n=Q.filter(done).length;document.querySelector('progress').value=n;el('count').textContent=n+' of 50 complete';
 Q.forEach((q,k)=>j.options[k].textContent=(done(q)?'✓ ':'')+q.id+' · '+q.topic);
-try{localStorage.setItem(key,JSON.stringify(a));el('statusText').textContent='Saved in this browser.'}catch{el('statusText').textContent='Browser storage unavailable. Download before closing.'}}
+try{localStorage.setItem(key,JSON.stringify(a));el('statusText').textContent='Saved only in this browser.'}catch{el('statusText').textContent='Storage unavailable. Answers will be lost if you reload or close this page.'}}
 Q.forEach(q=>{j.add(new Option(q.id));el('all').insertAdjacentHTML('beforeend','<article><small>'+q.id+' · '+q.topic+' · '+q.source+'</small><p>'+q.prompt+'</p>'+options(q,false)+'</article>')})
 function options(q,live){return q.choices.map((x,k)=>'<label class="choice">'+(live?'<input type=radio name=answer value="'+k+'"> ':'')+'ABCDE'[k]+'. '+x+'</label>').join('')}
 function show(k){
@@ -597,7 +596,6 @@ function navigate(k){
 j.onchange=()=>navigate(j.selectedIndex);
 el('prev').onclick=()=>navigate(i-1);
 el('next').onclick=()=>navigate(i+1);
-el('todo').onclick=()=>{for(let t=1;t<=50;t++){let k=(i+t)%50;if(!done(Q[k]))return navigate(k)}alert('All complete. Download your answers.')};
-el('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(Q.map(q=>({id:q.id,prompt:q.prompt,...a[q.id]})),null,2)],{type:'application/json'}));link.download='Play-in-Focus-answers.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+el('todo').onclick=()=>{for(let t=1;t<=50;t++){let k=(i+t)%50;if(!done(Q[k]))return navigate(k)}alert('All 50 questions complete!')};
 el('clear').onclick=()=>{if(confirm('Erase all answers on this device?')){a={};last='';el('manage').open=false;navigate(0)}};show(0)
 </script></html>
