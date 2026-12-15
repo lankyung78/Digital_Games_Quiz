@@ -11,9 +11,12 @@ button:disabled{opacity:.5;cursor:default;background:white;color:#164841}
 #manage{margin-top:14px;border-top:1px solid #bccbc5;padding-top:16px}
 summary{cursor:pointer;color:#475f5a;font-size:15px}
 #clear{color:#922f26;background:white;margin-top:8px}
+#report{display:none}
+@media print{body.printingAnswers main{display:none}body.printingAnswers #report{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.45 sans-serif}}
 </style><main><small>DIGITAL GAMES　 /　 SOOCHOW UNIVERSITY</small><h1>Play in Focus</h1>
 Choose a game you played. Use your group’s rules. You can switch games at any time.
-<nav><button onclick="document.body.classList.toggle('review')">All 50 / Quiz view</button><button onclick="print()">Print questions</button></nav>
+<nav><button onclick="document.body.classList.toggle('review')">All 50 / Quiz view</button><button onclick="print()">Print blank quiz</button></nav>
+<nav><button id=download class=on>Download my answers (.txt)</button><button id=printAnswers>Print answers / Save PDF</button></nav>
 <div id="panel"><progress max=50 value=0></progress><div id=count></div>
 <nav><select aria-label="Question" id=jump></select><button id=todo>Next unfinished</button></nav>
 <label>Game <select id=game></select></label><p id=hint></p>
@@ -21,7 +24,7 @@ Choose a game you played. Use your group’s rules. You can switch games at any 
 <nav id=steps><button id=prev>Previous</button><button id=next class=on>Next</button></nav>
 <small id=statusText></small>
 <details id=manage><summary>Manage draft</summary><button id=clear>Clear all answers</button></details>
-</div><div id=all></div></main>
+</div><div id=all></div></main><pre id=report></pre>
 <script>
 const {games,questions:Q}={
   "games": {
@@ -573,6 +576,38 @@ let a={},i=0,last='';
 try{a=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
 g.add(new Option('Select a game',''));Object.keys(games).forEach(x=>g.add(new Option(x,x)));
 const done=q=>a[q.id]?.game&&a[q.id]?.text?.trim()&&(!q.choices.length||q.choices.includes(a[q.id].choice));
+
+function answerReport(){
+  const rows=Q.map((q,k)=>{
+    const r=a[q.id]||{};
+    const lines=[(k+1)+'. '+q.prompt+' ('+q.id+')', 'Game: '+(r.game||'—')];
+    q.choices.forEach((option,n)=>lines.push((option===r.choice?'[x] ':'[ ] ')+'ABCDE'[n]+'. '+option));
+    lines.push((q.choices.length?'Explanation: ':'Response: ')+(r.text?.trim()||'—'));
+    if(!done(q)) lines.push('[Incomplete]');
+    return lines.join('\n');
+  });
+  return ['Play in Focus | Digital Games',Q.filter(done).length+' of '+Q.length+' complete',...rows].join('\n\n');
+}
+el('download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob(['\uFEFF',answerReport()],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='Digital-Games-Answers-'+Date.now()+'.txt';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
+el('printAnswers').onclick=()=>{
+  const report=el('report');
+  report.textContent=answerReport();
+  document.body.classList.add('printingAnswers');
+  window.print();
+};
+window.addEventListener('afterprint',()=>{
+  document.body.classList.remove('printingAnswers');
+  el('report').textContent='';
+});
 function sync(){
 let n=Q.filter(done).length;document.querySelector('progress').value=n;el('count').textContent=n+' of 50 complete';
 Q.forEach((q,k)=>j.options[k].textContent=(done(q)?'✓ ':'')+q.id+' · '+q.topic);
